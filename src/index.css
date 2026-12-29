@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Every color lives here. Components use the names (bg-paper, text-ink), so dark mode
+   only has to swap these values. */
+@theme {
+  --color-paper: #ffffff;
+  --color-tint: #f3eff7;
+  --color-line: #cfc4da;
+  --color-muted: #65546f;
+  --color-ink: #2a1238; /* aubergine */
+  --color-done: #1c7a4b; /* leaf green */
+  --color-tag: #ffcb52; /* price-tag amber: needs your attention */
+  --color-on-tag: #2a1238;
+}
+
+.dark {
+  --color-paper: #1d1027;
+  --color-tint: #2f1d3d;
+  --color-line: #5a4469;
+  --color-muted: #bfafca;
+  --color-ink: #f6effa;
+  --color-done: #74d6a0;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  button,
+  label {
+    touch-action: manipulation; /* no double-tap zoom when checking items quickly */
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
